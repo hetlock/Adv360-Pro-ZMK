@@ -319,9 +319,9 @@
 -------------------------------------------------------------------------------
  - Layer numbers start at 0. In this keymap:
    0 = Base, 1 = Sym (symbol key), 2 = Num (hold U or Enter),
-   3 = Edit (hold 6, Space or Backspace), 4 = Nav (toggle: right outer
-   arrow-row key; arrows, q, e, Tab, i, plain Bksp/Shift/Ctrl/Space),
-   5-6 = free,
+   3 = Edit (hold 6, Space or Backspace), 4 = Nav (gaming; toggle: right
+   outer arrow-row key), 5 = Nav Fn (on Nav, hold the small right thumb
+   key: F1-F12), 6 = free,
    7 = Mod (hold the Mod key; highest layer, so it always wins).
 
  - Sticky keys (&sk) and sticky layers (&sl) have a default waiting
@@ -679,38 +679,50 @@
       >;
     };
 
-    /* Nav (toggle with the right outer arrow-row key, press again to leave):
+    /* Nav: gaming layer. Toggle with the right outer arrow-row key, press
+     * it again to leave. Every key is a plain key: no hold delay, no
+     * sticky key, no double tap, no macro.
      *
-     *          out   pnk   rng   mid   idx   in      in    idx   mid   rng   pnk   out
-     *   top    Tab
-     *   home         Left  Down  Up    Right i             q     e
+     *          out   pnk   rng   mid   idx   in    inn     inn   in    idx   mid   rng   pnk   out
+     *   num    ^     1     2     3     4     5     off     Mod   6     7     8     9     0     ß
+     *   top    Tab   a     o     u     p     y     off     off   f     g     c     r     l     Tab
+     *   home   Esc   Left  Down  Up    Right i     off     off   d     q     e     n     s     Esc
+     *   bottom Del   Alt   q     j     k     x                   b     m     w     v     z     Del
+     *   arrow  off   Mute  Vol-  Vol+  Play                            h     t     -     +     Nav
      *
-     * Left thumb: Backspace, Shift and Ctrl, on the keys that are
-     * Backspace, Shift and Symbol on Base. Right thumb: Space. These are
-     * plain keys (no hold layer, no sticky key, no double tap), so they
-     * hold and repeat like on a normal keyboard. Edit: hold 6. Tab and i
-     * stay Tab and i even while 6 or Enter is held. The Sym layer cannot
-     * be reached while Nav is on. Every other key works as on Base.
+     * Left thumb:  Backspace, Shift, Ctrl; upper keys Ctrl, Alt; End.
+     * Right thumb: Fn, Enter, Space; upper keys Win (off), Alt.
+     * Hold Fn (the small right thumb key) for F1-F12, see Nav Fn below.
+     * Letters stay at their Base positions, except: the arrows took
+     * a o e u, so a o u moved one row up; q and e are on the right home
+     * row (q also stays at its Base spot); h and t, which q and e
+     * replaced, moved to the right arrow row. Tab, Esc and Del are on
+     * both outer columns. The Win key is off, so it can't throw you out
+     * of a game. Sym, Num and Edit can't be reached while Nav is on.
      */
     nav {
       display-name = "Nav";
       bindings = <
-        &trans           &trans           &trans           &trans           &trans           &trans           &trans                                                                                           &trans           &trans           &trans           &trans           &trans           &trans           &trans
-        &kp TAB          &trans           &trans           &trans           &trans           &trans           &trans                                                                                           &trans           &trans           &trans           &trans           &trans           &trans           &trans
-        &trans           &kp LEFT         &kp DOWN         &kp UP           &kp RIGHT        &kp DE_I         &trans                 &trans           &trans           &trans           &trans                 &trans           &trans           &kp DE_Q         &kp DE_E         &trans           &trans           &trans
-        &trans           &trans           &trans           &trans           &trans           &trans                                                   &trans           &trans                                                   &trans           &trans           &trans           &trans           &trans           &trans
-        &trans           &trans           &trans           &trans           &trans                                  &kp BSPC         &kp LSHIFT       &kp LCTRL        &trans           &trans           &kp SPACE                               &trans           &trans           &trans           &trans           &tog 4
+        &kp DE_CARET     &kp DE_1         &kp DE_2         &kp DE_3         &kp DE_4         &kp DE_5         &none                                                                                            &mo 7            &kp DE_6         &kp DE_7         &kp DE_8         &kp DE_9         &kp DE_0         &kp DE_SHARP_S
+        &kp TAB          &kp DE_A         &kp DE_O         &kp DE_U         &kp DE_P         &kp DE_Y         &none                                                                                            &none            &kp DE_F         &kp DE_G         &kp DE_C         &kp DE_R         &kp DE_L         &kp TAB
+        &kp ESC          &kp LEFT         &kp DOWN         &kp UP           &kp RIGHT        &kp DE_I         &none                  &kp LCTRL        &kp LALT         &none            &kp LALT               &none            &kp DE_D         &kp DE_Q         &kp DE_E         &kp DE_N         &kp DE_S         &kp ESC
+        &kp DEL          &kp LALT         &kp DE_Q         &kp DE_J         &kp DE_K         &kp DE_X                                                 &kp END          &none                                                    &kp DE_B         &kp DE_M         &kp DE_W         &kp DE_V         &kp DE_Z         &kp DEL
+        &none            &kp C_MUTE       &kp C_VOL_DN     &kp C_VOL_UP     &kp C_PP                                &kp BSPC         &kp LSHIFT       &kp LCTRL        &mo 5            &kp ENTER        &kp SPACE                               &kp DE_H         &kp DE_T         &kp DE_MINUS     &kp DE_PLUS      &tog 4
       >;
     };
 
-    free5 {
-      display-name = "Free 5";
+    /* Nav Fn: hold the small right thumb key while Nav is on.
+     * F1-F10 on the digits 1-0, F11 on the key right of 0, F12 on the
+     * key below F11. Every other key works as on Nav.
+     */
+    navfn {
+      display-name = "Nav Fn";
       bindings = <
-        &none            &none            &none            &none            &none            &none            &none                                                                                            &none            &none            &none            &none            &none            &none            &none
-        &none            &none            &none            &none            &none            &none            &none                                                                                            &none            &none            &none            &none            &none            &none            &none
-        &none            &none            &none            &none            &none            &none            &none                  &none            &none            &none            &none                  &none            &none            &none            &none            &none            &none            &none
-        &none            &none            &none            &none            &none            &none                                                    &none            &none                                                    &none            &none            &none            &none            &none            &none
-        &none            &none            &none            &none            &none                                   &none            &none            &none            &none            &none            &none                                   &none            &none            &none            &none            &none
+        &trans           &kp F1           &kp F2           &kp F3           &kp F4           &kp F5           &trans                                                                                           &trans           &kp F6           &kp F7           &kp F8           &kp F9           &kp F10          &kp F11
+        &trans           &trans           &trans           &trans           &trans           &trans           &trans                                                                                           &trans           &trans           &trans           &trans           &trans           &trans           &kp F12
+        &trans           &trans           &trans           &trans           &trans           &trans           &trans                 &trans           &trans           &trans           &trans                 &trans           &trans           &trans           &trans           &trans           &trans           &trans
+        &trans           &trans           &trans           &trans           &trans           &trans                                                   &trans           &trans                                                   &trans           &trans           &trans           &trans           &trans           &trans
+        &trans           &trans           &trans           &trans           &trans                                  &trans           &trans           &trans           &trans           &trans           &trans                                  &trans           &trans           &trans           &trans           &trans
       >;
     };
 
