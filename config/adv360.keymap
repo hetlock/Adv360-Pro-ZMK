@@ -320,8 +320,7 @@
  - Layer numbers start at 0. In this keymap:
    0 = Base, 1 = Sym (symbol key), 2 = Num (hold U or Enter),
    3 = Edit (hold 6, Space or Backspace), 4 = Nav (gaming; toggle: right
-   outer arrow-row key), 5 = Nav Fn (on Nav, hold the small right thumb
-   key: F1-F12), 6 = free,
+   outer arrow-row key), 5-6 = free,
    7 = Mod (hold the Mod key; highest layer, so it always wins).
 
  - Sticky keys (&sk) and sticky layers (&sl) have a default waiting
@@ -694,8 +693,9 @@
      *   arrow  off   Mute  Vol-  Vol+  Play                            h     t     -     +     Nav
      *
      * Left thumb:  Backspace, Shift, Ctrl; upper keys Ctrl, Alt; End.
-     * Right thumb: Fn, Enter, Space; upper keys Win (off), Alt.
-     * Hold Fn (the small right thumb key) for F1-F12, see Nav Fn below.
+     * Right thumb: Ctrl, Enter, Space; upper keys Win (off), Alt.
+     * Ctrl is on both thumbs (both send left Ctrl, as games expect),
+     * so you can hold Shift and Ctrl together.
      * Letters stay at their Base positions, except: the arrows took
      * a o e u, so a o u moved one row up; q and e are on the right home
      * row (q also stays at its Base spot); h and t, which q and e
@@ -710,22 +710,18 @@
         &kp TAB          &kp DE_A         &kp DE_O         &kp DE_U         &kp DE_P         &kp DE_Y         &none                                                                                            &none            &kp DE_F         &kp DE_G         &kp DE_C         &kp DE_R         &kp DE_L         &kp TAB
         &kp ESC          &kp LEFT         &kp DOWN         &kp UP           &kp RIGHT        &kp DE_I         &none                  &kp LCTRL        &kp LALT         &none            &kp LALT               &none            &kp DE_D         &kp DE_Q         &kp DE_E         &kp DE_N         &kp DE_S         &kp ESC
         &kp DEL          &kp LALT         &kp DE_Q         &kp DE_J         &kp DE_K         &kp DE_X                                                 &kp END          &none                                                    &kp DE_B         &kp DE_M         &kp DE_W         &kp DE_V         &kp DE_Z         &kp DEL
-        &none            &kp C_MUTE       &kp C_VOL_DN     &kp C_VOL_UP     &kp C_PP                                &kp BSPC         &kp LSHIFT       &kp LCTRL        &mo 5            &kp ENTER        &kp SPACE                               &kp DE_H         &kp DE_T         &kp DE_MINUS     &kp DE_PLUS      &tog 4
+        &none            &kp C_MUTE       &kp C_VOL_DN     &kp C_VOL_UP     &kp C_PP                                &kp BSPC         &kp LSHIFT       &kp LCTRL        &kp LCTRL        &kp ENTER        &kp SPACE                               &kp DE_H         &kp DE_T         &kp DE_MINUS     &kp DE_PLUS      &tog 4
       >;
     };
 
-    /* Nav Fn: hold the small right thumb key while Nav is on.
-     * F1-F10 on the digits 1-0, F11 on the key right of 0, F12 on the
-     * key below F11. Every other key works as on Nav.
-     */
-    navfn {
-      display-name = "Nav Fn";
+    free5 {
+      display-name = "Free 5";
       bindings = <
-        &trans           &kp F1           &kp F2           &kp F3           &kp F4           &kp F5           &trans                                                                                           &trans           &kp F6           &kp F7           &kp F8           &kp F9           &kp F10          &kp F11
-        &trans           &trans           &trans           &trans           &trans           &trans           &trans                                                                                           &trans           &trans           &trans           &trans           &trans           &trans           &kp F12
-        &trans           &trans           &trans           &trans           &trans           &trans           &trans                 &trans           &trans           &trans           &trans                 &trans           &trans           &trans           &trans           &trans           &trans           &trans
-        &trans           &trans           &trans           &trans           &trans           &trans                                                   &trans           &trans                                                   &trans           &trans           &trans           &trans           &trans           &trans
-        &trans           &trans           &trans           &trans           &trans                                  &trans           &trans           &trans           &trans           &trans           &trans                                  &trans           &trans           &trans           &trans           &trans
+        &none            &none            &none            &none            &none            &none            &none                                                                                            &none            &none            &none            &none            &none            &none            &none
+        &none            &none            &none            &none            &none            &none            &none                                                                                            &none            &none            &none            &none            &none            &none            &none
+        &none            &none            &none            &none            &none            &none            &none                  &none            &none            &none            &none                  &none            &none            &none            &none            &none            &none            &none
+        &none            &none            &none            &none            &none            &none                                                    &none            &none                                                    &none            &none            &none            &none            &none            &none
+        &none            &none            &none            &none            &none                                   &none            &none            &none            &none            &none            &none                                   &none            &none            &none            &none            &none
       >;
     };
 
