@@ -611,7 +611,8 @@
      *   bottom     ||  ->   &   :   \             ~   +   <   >  !=   ß
      *   arrow           ö   $   @                     €   |   !
      *
-     *   Shift thumb = sticky Ctrl+Shift, Enter thumb = Ctrl+Enter.
+     *   Shift thumb = sticky Ctrl+Shift, Enter thumb = Ctrl+Enter,
+     *   Space thumb = Space.
      */
     symbols {
       display-name = "Sym";
@@ -620,22 +621,24 @@
         &none                    &none                    &cpp_less_equal          &kp DE_DOUBLE_QUOTES     &kp DE_PERCENT           &none                    &none  &none                    &kp DE_HASH              &kp DE_QUESTION          &kp DE_LEFT_BRACKET      &kp DE_RIGHT_BRACKET     &cpp_logical_and         &none
         &kp ESC                  &kp DE_ASTERISK          &kp DE_SLASH             &kp DE_MINUS             &kp DE_UNDERSCORE        &kp TAB                  &none  &none                    &none                    &none                    &none                    &none                    &cpp_greater_equal       &kp DE_LEFT_PARENTHESIS  &kp DE_RIGHT_PARENTHESIS &kp DE_LEFT_BRACE        &kp DE_RIGHT_BRACE       &cpp_scope
         &none                    &cpp_logical_or          &cpp_deref_de            &kp DE_AMPERSAND         &kp DE_COLON             &kp DE_BACKSLASH  &none                    &none                    &kp DE_TILDE             &kp DE_PLUS              &kp DE_LESS_THAN         &kp DE_GREATER_THAN      &cpp_not_equal           &kp DE_SHARP_S
-        &none                    &none                    &kp DE_O_UMLAUT          &kp DE_DOLLAR            &kp DE_AT &none                    &sk LC(LSHIFT)           &none                    &none                    &kp RC(ENTER)            &none                    &kp DE_EURO              &kp DE_PIPE              &kp DE_EXCLAMATION       &none                    &none
+        &none                    &none                    &kp DE_O_UMLAUT          &kp DE_DOLLAR            &kp DE_AT &none                    &sk LC(LSHIFT)           &none                    &none                    &kp RC(ENTER)            &kp SPACE                &kp DE_EURO              &kp DE_PIPE              &kp DE_EXCLAMATION       &none                    &none
       >;
     };
 
     /* Num layer: hold U (left index) or Enter (right thumb); a tap types u / Enter.
      *
      *           out pnk rng mid idx           in  idx mid rng pnk out
-     *   top          "   ,   .                 f   =   *   /   +
+     *   top          "   ,   .                 f   =   *   /   +   e
      *   home         9   5   6  [U] Tab        -   1   0   2   3  (0)
-     *   bottom      (1)  <   >                 ?   4   7   8   :
-     *   arrow           (5)                               (6)
+     *   bottom      (1)  <   >                 ?   4   7   8   :   x
+     *   arrow           (5)                                6
      *
      *   Direct operators: Base G =, C *, R /, Q <, J >; L +, D -, B ? and Z :; " on the left pinky top key.
-     *   Base F stays f for float literals such as 0.5f. Empty letter keys
+     *   Base F stays f; the right outer keys type e (top) and x (bottom),
+     *   for literals such as 0.5f, 1e-3 and 0xff. Empty letter keys
      *   do nothing. Number row, Tab, Del, ; = ( ), # and thumb controls keep
      *   their usual functions. Holding Enter also opens this layer.
+     *   The arrow-row 6 is a plain 6 here (no Edit hold).
      *   Switch hands freely: while on Num, U and Enter (hold) keep it on,
      *   so you can hold Enter, press U, release Enter (or the reverse).
      *   (x) = same key as on Base. Shift + digit gives its German symbol:
@@ -645,10 +648,10 @@
       display-name = "Num";
       bindings = <
         &trans           &trans           &trans           &trans           &trans           &trans           &trans                                                                                           &trans           &trans           &trans           &trans           &trans           &trans           &trans
-        &trans           &kp DE_DOUBLE_QUOTES &trans           &trans           &none            &none            &trans                                                                                           &trans           &trans           &kp DE_EQUAL     &kp DE_ASTERISK  &kp DE_SLASH     &kp DE_PLUS      &none
+        &trans           &kp DE_DOUBLE_QUOTES &trans           &trans           &none            &none            &trans                                                                                           &trans           &trans           &kp DE_EQUAL     &kp DE_ASTERISK  &kp DE_SLASH     &kp DE_PLUS      &kp DE_E
         &trans           &kp DE_9         &kp DE_5         &kp DE_6         &mo 2            &kp TAB          &trans                 &trans           &trans           &trans           &trans                 &trans           &kp DE_MINUS     &kp DE_1         &kp DE_0         &kp DE_2         &kp DE_3         &trans
-        &trans           &trans           &kp DE_LESS_THAN &kp DE_GREATER_THAN &none            &none                                                    &trans           &trans                                                   &kp DE_QUESTION  &kp DE_4         &kp DE_7         &kp DE_8         &kp DE_COLON     &none
-        &trans           &none            &trans           &trans           &trans                                  &trans           &trans           &trans           &trans           &nl 2 ENTER      &trans                                  &trans           &trans           &trans           &trans           &trans
+        &trans           &trans           &kp DE_LESS_THAN &kp DE_GREATER_THAN &none            &none                                                    &trans           &trans                                                   &kp DE_QUESTION  &kp DE_4         &kp DE_7         &kp DE_8         &kp DE_COLON     &kp DE_X
+        &trans           &none            &trans           &trans           &trans                                  &trans           &trans           &trans           &trans           &nl 2 ENTER      &trans                                  &trans           &trans           &kp DE_6         &trans           &trans
       >;
     };
 
@@ -660,7 +663,7 @@
      * Left index: I Tab (Shift+I = Shift+Tab), K Delete.
      * Left bottom row: pinky Backspace, ring Delete, middle Backspace.
      * Old arrow keys (left, bottom row): Left and Right as before.
-     * Right arrow row: index Up, middle Down.
+     * Right arrow row: index Up, middle Down. Enter is plain Enter here.
      * Right home: H definition, T back, S toggle line comment.
      * Right upper: G references, C quick fix.
      * Left upper (ring finger holds 6): , rename, . next problem.
@@ -675,7 +678,7 @@
         &trans           &kp HOME         &kp F15          &kp F19          &kp END          &none            &none                                                                                            &none            &none            &kp F17          &kp F18          &none            &none            &none
         &kp ESC          &kp LEFT         &kp DOWN         &kp UP           &kp RIGHT        &kp TAB          &none                  &trans           &trans           &trans           &trans                 &none            &none            &kp F13          &kp F14          &none            &kp F16          &trans
         &trans           &kp BSPC         &kp DEL          &kp BSPC         &kp DEL          &none                                                    &trans           &none                                                    &none            &none            &none            &none            &none            &none
-        &trans           &trans           &trans           &kp LEFT         &kp RIGHT                               &trans           &trans           &trans           &trans           &trans           &trans                                  &kp UP           &kp DOWN         &trans           &trans           &trans
+        &trans           &trans           &trans           &kp LEFT         &kp RIGHT                               &trans           &trans           &trans           &trans           &kp ENTER        &trans                                  &kp UP           &kp DOWN         &trans           &trans           &trans
       >;
     };
 
