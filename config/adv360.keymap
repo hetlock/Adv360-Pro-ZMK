@@ -320,7 +320,7 @@
  - Layer numbers start at 0. In this keymap:
    0 = Base, 1 = Sym (symbol key), 2 = Num (hold U or Enter),
    3 = Edit (hold 6, Space or Backspace), 4 = Nav (toggle: right outer
-   arrow-row key; arrows, q, e, Tab, i, plain Backspace/Shift/Ctrl),
+   arrow-row key; arrows, q, e, Tab, i, plain Bksp/Shift/Ctrl/Space),
    5-6 = free,
    7 = Mod (hold the Mod key; highest layer, so it always wins).
 
@@ -686,11 +686,11 @@
      *   home         Left  Down  Up    Right i             q     e
      *
      * Left thumb: Backspace, Shift and Ctrl, on the keys that are
-     * Backspace, Shift and Symbol on Base. They are plain keys (no hold
-     * layer, no sticky key, no double tap), so they hold and repeat like
-     * on a normal keyboard. Tab and i stay Tab and i even while Space,
-     * 6 or Enter is held. The Sym layer cannot be reached while Nav is
-     * on. Every other key works as on Base.
+     * Backspace, Shift and Symbol on Base. Right thumb: Space. These are
+     * plain keys (no hold layer, no sticky key, no double tap), so they
+     * hold and repeat like on a normal keyboard. Edit: hold 6. Tab and i
+     * stay Tab and i even while 6 or Enter is held. The Sym layer cannot
+     * be reached while Nav is on. Every other key works as on Base.
      */
     nav {
       display-name = "Nav";
@@ -699,7 +699,7 @@
         &kp TAB          &trans           &trans           &trans           &trans           &trans           &trans                                                                                           &trans           &trans           &trans           &trans           &trans           &trans           &trans
         &trans           &kp LEFT         &kp DOWN         &kp UP           &kp RIGHT        &kp DE_I         &trans                 &trans           &trans           &trans           &trans                 &trans           &trans           &kp DE_Q         &kp DE_E         &trans           &trans           &trans
         &trans           &trans           &trans           &trans           &trans           &trans                                                   &trans           &trans                                                   &trans           &trans           &trans           &trans           &trans           &trans
-        &trans           &trans           &trans           &trans           &trans                                  &kp BSPC         &kp LSHIFT       &kp LCTRL        &trans           &trans           &trans                                  &trans           &trans           &trans           &trans           &tog 4
+        &trans           &trans           &trans           &trans           &trans                                  &kp BSPC         &kp LSHIFT       &kp LCTRL        &trans           &trans           &kp SPACE                               &trans           &trans           &trans           &trans           &tog 4
       >;
     };
 
